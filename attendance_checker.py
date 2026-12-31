@@ -1,5 +1,4 @@
-def get_valid_int(prompt: str, min_value: int = 0) -> int:
-
+def get_valid_int(prompt: str, min_value: int = 0) -> int: 
     while True:
         raw_value = input(prompt).strip()
         try:
@@ -17,11 +16,16 @@ def main() -> None:
     if not student_name:
         student_name = "Unknown Student"
 
+    course_name = input("Enter student's course: ").strip().title()
+    if not course_name:
+        course_name = "Not Specified"
+
     total_classes = get_valid_int("Enter total classes held: ", min_value=0)
 
     if total_classes == 0:
         print("\n--- Attendance Report ---")
         print(f"Student Name: {student_name}")
+        print(f"Course: {course_name}")
         print("Attendance: 0.00%")
         print("Status: Not allowed for exam (no classes held)")
         return
@@ -41,6 +45,7 @@ def main() -> None:
 
     print("\n--- Attendance Report ---")
     print(f"Student Name: {student_name}")
+    print(f"Course: {course_name}")
     print(f"Attendance: {attendance_percentage:.2f}%")
     print(f"Status: {eligibility_status}")
 
